@@ -1,0 +1,6 @@
+{
+  "name": "AI Voice Front Desk",
+  "description": "Clinic and diagnostic centre administration dashboard prototype for managing patients, doctors, appointments, diagnostic bookings, phlebotomists, and clinic settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
