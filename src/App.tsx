@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import CarephonyLandingPage from './CarephonyLandingPage';
 import { Activity, ArrowLeft, Building2, CheckCircle2 } from 'lucide-react';
 import {
   isSectionAllowedForClinic,
@@ -26,6 +27,7 @@ import { NavSection, WorkspaceMode } from './types/clinic';
 
 function DashboardShell() {
   const { state } = useClinic();
+  const [showLandingPage, setShowLandingPage] = useState(true);
   const [workspaceMode, setWorkspaceMode] =
     useState<WorkspaceMode>('clinic_admin');
   const [returnMode, setReturnMode] = useState<'clinic_admin' | 'platform_admin'>(
@@ -202,7 +204,13 @@ function DashboardShell() {
         );
     }
   };
-
+if (showLandingPage) {
+  return (
+    <CarephonyLandingPage
+      onEnterPrototype={() => setShowLandingPage(false)}
+    />
+  );
+}
   if (workspaceMode === 'onboarding') {
     return (
       <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">

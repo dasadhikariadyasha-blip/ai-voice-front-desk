@@ -1,6 +1,8 @@
 import { AlertTriangle, ArrowRight, PlugZap } from 'lucide-react';
 import { StatusText } from '../../components/common/StatusText';
 import { useClinic } from '../../context/ClinicContext';
+import { StaffVoiceAssistant } from './StaffVoiceAssistant';
+import { PatientCallSimulator } from './PatientCallSimulator';
 import { NavSection } from '../../types/clinic';
 import { formatInr, getTodayWorkingConfig } from '../../utils/formatters';
 
@@ -123,6 +125,8 @@ export function OverviewPage({
 
   return (
     <div className="space-y-6">
+      <StaffVoiceAssistant />
+      <PatientCallSimulator />
       {/* Contextual Operational Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
