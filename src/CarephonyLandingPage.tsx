@@ -7,6 +7,7 @@ export default function CarephonyLandingPage({
 }) {
   const [voiceEnabled, setVoiceEnabled] = useState(false);
   const [welcomePlayed, setWelcomePlayed] = useState(false);
+  const [demoStep, setDemoStep] = useState(0);
   const [eyePosition, setEyePosition] = useState({ x: 0, y: 0 });
 
   const welcome = "Hey! Welcome to CAREPHONY. How may I help you? Let me show you how I can help you manage your workflow. Let's see a demo.";
@@ -60,7 +61,7 @@ export default function CarephonyLandingPage({
           <nav className="hidden items-center gap-8 text-sm text-blue-100/65 md:flex">
             <a href="#platform" className="hover:text-white">Platform</a>
             <a href="#how-it-works" className="hover:text-white">How it works</a>
-            <a href="#about" className="hover:text-white">About</a>
+            <a href="#demo" className="hover:text-white">Demo</a><a href="#about" className="hover:text-white">About</a>
           </nav>
           <a href="#contact" className="rounded-full border border-blue-200/30 px-5 py-2.5 text-xs font-semibold text-blue-50 transition hover:bg-blue-300/10">REQUEST A DEMO ↗</a>
         </header>
@@ -126,6 +127,30 @@ export default function CarephonyLandingPage({
               ].map(([number,title,body]) => <div key={number}><span className="text-sm text-blue-300">{number}</span><h3 className="mt-3 text-xl font-semibold">{title}</h3><p className="mt-3 text-sm leading-7 text-blue-100/55">{body}</p></div>)}
             </div>
             <p className="mt-8 text-xs text-blue-200/40">Illustrative product experience. Live integrations and automated patient communication depend on deployment and configuration.</p>
+          </div>
+        </section>
+
+
+        <section id="demo" className="relative z-10 mx-auto max-w-7xl px-6 py-16 md:px-14">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.24em] text-blue-300">TRY A GUIDED DEMO</p>
+              <h2 className="carephony-title mt-4 text-3xl font-semibold leading-tight md:text-5xl">One patient request. A coordinated clinic workflow.</h2>
+              <p className="mt-5 leading-8 text-blue-100/60">Follow a sample appointment request and see how a conversation can become an operational next step. This is a simulated product walkthrough, not a live booking.</p>
+              <button type="button" onClick={() => setDemoStep(demoStep === 3 ? 0 : demoStep + 1)} className="mt-7 rounded-full bg-blue-500 px-7 py-4 text-sm font-semibold shadow-lg shadow-blue-500/20 transition hover:bg-blue-400">{demoStep === 3 ? 'Restart demo ↻' : demoStep === 0 ? 'Start the demo ↗' : 'Continue the workflow →'}</button>
+              {demoStep > 0 && <button type="button" onClick={() => setDemoStep(0)} className="ml-3 mt-7 rounded-full border border-white/15 px-5 py-4 text-sm text-blue-100/70 hover:text-white">Reset</button>}
+            </div>
+            <div className="rounded-3xl border border-blue-200/15 bg-[#101e40]/90 p-5 shadow-2xl shadow-blue-950/30 md:p-7">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4"><div><p className="text-xs font-semibold tracking-widest text-blue-300">CAREPHONY WORKFLOW PREVIEW</p><p className="mt-1 text-xs text-blue-100/40">Sample clinic · Simulated interaction</p></div><span className="rounded-full bg-amber-300/10 px-3 py-1 text-[10px] font-semibold text-amber-200">DEMO MODE</span></div>
+              <div className="mt-5 space-y-3">
+                <div className="rounded-2xl bg-white/[0.05] p-4"><p className="text-[10px] font-semibold tracking-widest text-blue-300">PATIENT</p><p className="mt-2 text-sm leading-6 text-white">“Hello, I’d like to book an appointment with a doctor tomorrow.”</p></div>
+                <div className={`rounded-2xl border p-4 transition ${demoStep >= 1 ? 'border-blue-300/30 bg-blue-400/10' : 'border-white/5 bg-white/[0.025] opacity-50'}`}><p className="text-[10px] font-semibold tracking-widest text-blue-300">01 · UNDERSTAND</p><p className="mt-2 text-sm text-white">{demoStep >= 1 ? 'Intent identified: new appointment request. Preferred date: tomorrow.' : 'Waiting for the request to be understood…'}</p></div>
+                <div className={`rounded-2xl border p-4 transition ${demoStep >= 2 ? 'border-blue-300/30 bg-blue-400/10' : 'border-white/5 bg-white/[0.025] opacity-50'}`}><p className="text-[10px] font-semibold tracking-widest text-blue-300">02 · CHECK</p><p className="mt-2 text-sm text-white">{demoStep >= 2 ? 'The clinic schedule and configured appointment rules are checked before a slot is proposed.' : 'Clinic availability has not been checked yet…'}</p></div>
+                <div className={`rounded-2xl border p-4 transition ${demoStep >= 3 ? 'border-emerald-300/30 bg-emerald-400/10' : 'border-white/5 bg-white/[0.025] opacity-50'}`}><p className="text-[10px] font-semibold tracking-widest text-emerald-300">03 · COORDINATE</p><p className="mt-2 text-sm text-white">{demoStep >= 3 ? 'A sample slot is ready for patient confirmation. The clinic team can review the request in its workspace.' : 'The next action will appear here…'}</p></div>
+              </div>
+              <div className="mt-5 flex items-center gap-2">{[1,2,3].map((step) => <span key={step} className={`h-1.5 flex-1 rounded-full ${demoStep >= step ? 'bg-blue-400' : 'bg-white/10'}`} />)}</div>
+              <p className="mt-4 text-[11px] leading-5 text-blue-100/35">No patient record is created and no appointment is booked by this walkthrough. Actual actions require configured clinic data, availability checks and appropriate confirmation.</p>
+            </div>
           </div>
         </section>
 
