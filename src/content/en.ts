@@ -6,10 +6,13 @@ const en = {
     "why": "Why Carephony",
     "safety": "Safety",
     "pilot": "Request a pilot",
-    "workspace": "Clinic workspace"
+    "workspace": "Clinic workspace",
+    "aria": "Main navigation"
   },
   "hero": {
     "eyebrow": "VOICE-FIRST CLINIC COORDINATION",
+    "orbCaption": "VOICE INTELLIGENCE",
+    "pillars": ["VOICE", "UNDERSTANDING", "COORDINATION"],
     "headline": "Every call answered. Every request closed.",
     "subline": "The voice-first AI front desk for clinics and diagnostic centres. Patients just phone. No app, no forms.",
     "badge": "Odia support coming soon",
@@ -182,7 +185,7 @@ const en = {
     "copyright": "© CAREPHONY"
   },
   "language": { "label": "Language", "english": "English", "second": "Odia" },
-  "demoUi": { "today": "TODAY · SAMPLE CALL", "review": "Needs clinic review", "demo": "DEMO", "selectRole": "Select role", "contactPlaceholder": "Phone number or email", "selectEstimate": "Select an estimate", "emptyHint": "Select a request below to see the conversation." },
+  "demoUi": { "today": "TODAY · SAMPLE CALL", "voiceConversation": "VOICE CONVERSATION", "review": "Needs clinic review", "demo": "DEMO", "selectRole": "Select role", "contactPlaceholder": "Phone number or email", "selectEstimate": "Select an estimate", "emptyHint": "Select a request below to see the conversation." },
   "accessibility": {
     "orb": "Animated CAREPHONY voice orb",
     "wave": "Voice waveform animation"
