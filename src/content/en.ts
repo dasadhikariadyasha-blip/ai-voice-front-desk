@@ -181,6 +181,8 @@ const en = {
     "stage": "Prototype stage",
     "copyright": "© CAREPHONY"
   },
+  "language": { "label": "Language", "english": "English", "second": "Odia" },
+  "demoUi": { "today": "TODAY · SAMPLE CALL", "review": "Needs clinic review", "demo": "DEMO", "selectRole": "Select role", "contactPlaceholder": "Phone number or email", "selectEstimate": "Select an estimate", "emptyHint": "Select a request below to see the conversation." },
   "accessibility": {
     "orb": "Animated CAREPHONY voice orb",
     "wave": "Voice waveform animation"
