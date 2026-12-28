@@ -14,16 +14,17 @@ export default function CarephonyLandingPage({ onEnterPrototype }: { onEnterProt
   useEffect(() => {
     const update = () => setScroll(window.scrollY);
     window.addEventListener('scroll', update, { passive:true });
-    return () => window.removeEventListener('scroll', update);
     const targets = document.querySelectorAll('.cp-section, .cp-pilot');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) return;
-    targets.forEach(el => el.classList.add('cp-reveal'));
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('cp-in-view'); observer.unobserve(entry.target); }
-    }), { threshold: 0.12 });
-    targets.forEach(el => observer.observe(el));
-    return () => observer.disconnect();
+    let observer: IntersectionObserver | undefined;
+    if (!reduced && 'IntersectionObserver' in window) {
+      targets.forEach(el => el.classList.add('cp-reveal'));
+      observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('cp-in-view'); observer?.unobserve(entry.target); }
+      }), { threshold: 0.12 });
+      targets.forEach(el => observer?.observe(el));
+    }
+    return () => { window.removeEventListener('scroll', update); observer?.disconnect(); };
   }, []);
   const jumpDemo = () => demoRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   const setField = (key: keyof typeof form, value: string) => setForm(old => ({...old, [key]:value}));
